@@ -15,7 +15,21 @@ let numberOfRequestsForUser = {};
 setInterval(() => {
     numberOfRequestsForUser = {};
 }, 1000)
-
+app.use((req,res,next)=>{
+  let user_id = req.headers['user-id'];
+  if(user_id){
+    if(!numberOfRequestsForUser[user_id]){
+      numberOfRequestsForUser[user_id] = 0;
+    }
+    numberOfRequestsForUser[user_id]++;
+    if(numberOfRequestsForUser[user_id]>5){
+      return res.status(404).json({
+        msg:"bas kar bsdk"
+      })
+    }
+  } 
+  next();
+})
 app.get('/user', function(req, res) {
   res.status(200).json({ name: 'john' });
 });
